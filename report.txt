@@ -1,0 +1,29 @@
+Algorithm :-
+
+Start from the first element of the Frontier (initialised by the given start_state) then over a iteration, store the minimum cost combinations of each word in a 2D array of priority queues
+and use them for further improvement of the text file i.e. using the cost-efficient version of first (i-1) words to calculate the top some versions of the ith word with taking the words
+afterwards to be same as that of current frontier element. 
+
+Also, We have to keep in mind that at "i"th index , if the character in starting state is "ch" and we change it to some character "next" using dictionary then in further iterations we dont 
+have to lookup for the character "next" in the dictionary rather we have to again look for "ch" in dictionary, so no change is made to start_state to preserve the original state.
+
+We can also see it in a way that the tendency of humans to correct some wrong text is to check it in an order consciously or unconsciously i.e. first checking its spelling irrevalent 
+of other text and then making a small list of similar words in mind and checking its neighbourhood to narrow down that small list further more. Also, the scope of neighbourhood used in 
+in narrowing down increases gradually.
+
+Code :-
+
+- Take input from the text file line by line
+- Initialize start_state, self.bestcosts and self.best_state with the given line, its cost  and line respectively.
+- Now, make 2 arrays namely start_index and end_index accounting for the indices of start and end of any word as the name suggests
+	- This will be done using the property of start index and end index as having a 
+	space at previous index and next index respectively.
+- Now, making a dictionary of lists for storing the characters in lists of characters that can be changed to it using the conf_matrix.json file.
+- using 2D Array of priority queues (chosen  for bettter efficiency) to store some of the top states of each word using the index arrays and cost function.
+- The 2D array contains the some of the top-best versions of the corresponding word using priority queues i.e. the one which causes maximum reduction in overall cost.
+- Also, the size of the priority queue allotted to every word decreases as the depth-per-word is increased as statistically the method to optimize the algorithm using same size 
+queues for greater depth-per-word is inefficient in terms of time complexity also the probability of multiple corrections shine among the rest values it is compared to as their joint 
+probability should be much lesser(assumption).
+- The current best_state is replaced by the best combination of the words currently available under our 2D array whenever its cost passes below the cost of best-state.
+
+
